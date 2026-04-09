@@ -1,0 +1,2232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anjane Tour & Travels – Your Journey, Our Priority</title>
+  <meta name="description"
+    content="Anjane Tour & Travels – Car Rentals, Tour Packages & Hotel Bookings in Greater Noida. Call +91 8860490494." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <style>
+    :root {
+      --primary: #0D9488;
+      --primary-light: #2DD4BF;
+      --secondary: #0EA5E9;
+      --accent: #F59E0B;
+      --bg: #F8FAFC;
+      --card-bg: #FFFFFF;
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --white: #FFFFFF;
+      --glass-bg: rgba(255, 255, 255, 0.75);
+      --glass-border: rgba(255, 255, 255, 0.5);
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 32px;
+      --shadow-sm: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+      --shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      font-family: 'Inter', sans-serif;
+      color: var(--text-main);
+      background: var(--bg);
+      scroll-behavior: smooth;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    .nav-logo {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--deep-blue);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 3px;
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 24px 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(20px) saturate(180%);
+      background: var(--glass-bg);
+      border-bottom: 1px solid var(--glass-border);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    nav.scrolled {
+      padding: 16px 8%;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);
+    }
+
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .nav-logo-text span:first-child {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .nav-logo-text span:last-child {
+      font-size: 11px;
+      color: var(--primary);
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 15px;
+      font-weight: 500;
+      transition: color 0.3s;
+      opacity: 0.8;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+      opacity: 1;
+    }
+
+    .btn-call {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--white);
+      padding: 12px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      transition: all 0.3s;
+      box-shadow: 0 10px 20px rgba(13, 148, 136, 0.25);
+    }
+
+    .btn-call:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 30px rgba(13, 148, 136, 0.4);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text-main);
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    .hamburger.open span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 70px;
+      left: 0;
+      width: 100%;
+      background: rgba(10, 22, 40, 0.97);
+      backdrop-filter: blur(20px);
+      padding: 24px 5%;
+      flex-direction: column;
+      gap: 20px;
+      border-bottom: 1px solid var(--glass-border);
+      z-index: 999;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 16px;
+      font-weight: 500;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* ─── MARQUEE TICKER ─── */
+    .marquee-container {
+      background: var(--white);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      padding: 12px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+      z-index: 10;
+    }
+
+    .marquee-content {
+      display: inline-block;
+      animation: marquee 30s linear infinite;
+      padding-left: 100%;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--primary);
+    }
+
+    @keyframes marquee {
+      0% {
+        transform: translate(0, 0);
+      }
+
+      100% {
+        transform: translate(-100%, 0);
+      }
+    }
+
+    .marquee-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--secondary);
+      border-radius: 50%;
+      margin: 0 40px;
+      vertical-align: middle;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding: 140px 8% 100px;
+      background: #000;
+      /* Fallback */
+    }
+
+    .hero-slider {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      animation: heroCrossfade 20s infinite;
+      z-index: 0;
+    }
+
+    .hero-slide::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.4));
+      z-index: 1;
+    }
+
+    .hero-slide:nth-child(1) {
+      animation-delay: 0s;
+    }
+
+    .hero-slide:nth-child(2) {
+      animation-delay: 5s;
+    }
+
+    .hero-slide:nth-child(3) {
+      animation-delay: 10s;
+    }
+
+    .hero-slide:nth-child(4) {
+      animation-delay: 15s;
+    }
+
+    @keyframes heroCrossfade {
+      0% {
+        opacity: 0;
+        transform: scale(1.1);
+      }
+
+      5% {
+        opacity: 1;
+      }
+
+      25% {
+        opacity: 1;
+      }
+
+      30% {
+        opacity: 0;
+        transform: scale(1);
+      }
+
+      100% {
+        opacity: 0;
+      }
+    }
+
+    /* Flight Path Animation */
+    .flight-path-container {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      /* On top of slider */
+      overflow: hidden;
+    }
+
+    .flight-path {
+      stroke: var(--primary);
+      stroke-width: 2;
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      fill: none;
+      opacity: 0.3;
+      animation: drawPath 4s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+    }
+
+    .plane-icon {
+      offset-path: path("M-50,200 C100,100 400,0 800,200 S1200,400 1600,100");
+      animation: fly 4s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+      position: absolute;
+      width: 30px;
+      height: 30px;
+    }
+
+    @keyframes drawPath {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @keyframes fly {
+      0% {
+        offset-distance: 0%;
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 1;
+      }
+
+      90% {
+        opacity: 1;
+      }
+
+      100% {
+        offset-distance: 100%;
+        opacity: 0;
+      }
+    }
+
+    .hero-inner {
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      z-index: 3;
+      /* On top of flight path and slider */
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-size: 13px;
+      color: white;
+      letter-spacing: 1px;
+      font-weight: 600;
+      margin-bottom: 24px;
+      backdrop-filter: blur(5px);
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--primary);
+      border-radius: 50%;
+      animation: pulse-primary 2s infinite;
+    }
+
+    @keyframes pulse-primary {
+      0% {
+        box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.4);
+      }
+
+      70% {
+        box-shadow: 0 0 0 10px rgba(13, 148, 136, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(13, 148, 136, 0);
+      }
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 6vw, 72px);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 28px;
+      color: var(--white);
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(to right, #fff, var(--primary-light));
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.7;
+      max-width: 520px;
+      margin-bottom: 40px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--white);
+      padding: 18px 40px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      box-shadow: 0 12px 28px rgba(13, 148, 136, 0.3);
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(13, 148, 136, 0.45);
+    }
+
+    .btn-outline {
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      padding: 18px 40px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      background: transparent;
+      transition: all 0.3s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(13, 148, 136, 0.05);
+      transform: translateY(-4px);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      margin-top: 60px;
+      flex-wrap: wrap;
+    }
+
+    .stat-num {
+      font-size: 38px;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.7);
+      letter-spacing: 1px;
+      margin-top: 6px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+
+    /* Inquiry Card */
+    .inquiry-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(40px) saturate(200%);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      box-shadow: var(--shadow-lg), 0 0 40px rgba(13, 148, 136, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .inquiry-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(from 180deg at 50% 50%, transparent 0deg, rgba(13, 148, 136, 0.1) 90deg, transparent 180deg);
+      animation: rotate-border 8s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes rotate-border {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .inquiry-card h3 {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .inquiry-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: all 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+      background: var(--white);
+      box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.1);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 18px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--white);
+      font-weight: 800;
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.3);
+      margin-top: 10px;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(13, 148, 136, 0.45);
+    }
+
+    /* ─── SECTIONS ─── */
+    section {
+      padding: 120px 8%;
+    }
+
+    .section-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 13px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--primary);
+      font-weight: 800;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      color: var(--text-main);
+    }
+
+    .section-sub {
+      font-size: 18px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      max-width: 600px;
+    }
+
+    /* ─── FLEET ─── */
+    #fleet {
+      background: var(--bg);
+    }
+
+    .fleet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+      gap: 30px;
+      margin-top: 60px;
+    }
+
+    .fleet-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+      position: relative;
+    }
+
+    .fleet-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg), 0 30px 60px rgba(13, 148, 136, 0.1);
+      border-color: var(--primary-light);
+    }
+
+    .fleet-image {
+      position: relative;
+      height: 240px;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      overflow: hidden;
+    }
+
+    .fleet-image::before {
+      content: '';
+      position: absolute;
+      width: 150%;
+      height: 150%;
+      background: radial-gradient(circle, rgba(13, 148, 136, 0.08) 0%, transparent 70%);
+      transition: transform 0.6s;
+    }
+
+    .fleet-card:hover .fleet-image::before {
+      transform: scale(1.2);
+    }
+
+    .fleet-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.15));
+      transition: transform 0.4s;
+      z-index: 2;
+    }
+
+    .fleet-card:hover .fleet-image img {
+      transform: scale(1.05) translateY(-5px);
+    }
+
+    .fleet-badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: var(--white);
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      z-index: 3;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .fleet-info {
+      padding: 30px;
+    }
+
+    .fleet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .fleet-header h3 {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .fleet-price {
+      font-size: 14px;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .fleet-specs {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px dashed rgba(0, 0, 0, 0.1);
+    }
+
+    .fleet-spec {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .fleet-spec svg {
+      width: 18px;
+      height: 18px;
+      color: var(--primary);
+    }
+
+    .btn-book-fleet {
+      width: 100%;
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid var(--primary);
+      background: transparent;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .btn-book-fleet:hover {
+      background: var(--primary);
+      color: var(--white);
+      box-shadow: 0 10px 20px rgba(13, 148, 136, 0.2);
+    }
+
+    #services {
+      position: relative;
+      background-image: url('https://ik.imagekit.io/yd29mwkn4/images/uploads/gallery/large/1191.jpg?tr=w-1080,h-720');
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      padding: 120px 8%;
+      overflow: hidden;
+    }
+
+    #services::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.7));
+      z-index: 0;
+    }
+
+    #services .section-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    #services .section-title {
+      color: var(--white);
+    }
+
+    #services .section-sub {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+      gap: 40px;
+      margin-top: 70px;
+      perspective: 1000px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-lg);
+      padding: 60px 45px;
+      transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .service-card:hover {
+      transform: translateY(-12px) rotateX(4deg) rotateY(4deg);
+      box-shadow: var(--shadow-lg), 0 30px 60px rgba(0, 0, 0, 0.08);
+      border-color: var(--primary-light);
+    }
+
+    .service-icon {
+      width: 72px;
+      height: 72px;
+      background: rgba(13, 148, 136, 0.1);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 30px;
+      transition: all 0.3s;
+    }
+
+    .service-card:hover .service-icon {
+      background: var(--primary);
+      transform: scale(1.1);
+    }
+
+    .service-card:hover .service-icon svg path {
+      stroke: var(--white);
+    }
+
+    .service-icon svg {
+      width: 34px;
+      height: 34px;
+      transition: all 0.3s;
+    }
+
+    .service-card h3 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 18px;
+      color: var(--text-main);
+    }
+
+    .service-card p {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 6px 14px;
+      border-radius: 50px;
+      background: rgba(13, 148, 136, 0.05);
+      color: var(--primary);
+      border: 1px solid rgba(13, 148, 136, 0.1);
+      letter-spacing: 0.5px;
+      font-weight: 700;
+    }
+
+    /* ─── ABOUT ─── */
+    #about {
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 1/1;
+      background: url('https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=800&q=80') center/cover;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .about-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom right, rgba(13, 148, 136, 0.2), transparent);
+    }
+
+    .about-badge {
+      position: absolute;
+      bottom: 30px;
+      left: 30px;
+      z-index: 2;
+      background: var(--white);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .about-badge-icon {
+      font-size: 36px;
+    }
+
+    .about-badge-text span:first-child {
+      display: block;
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .about-badge-text span:last-child {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .about-content p {
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .about-feature {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--white);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      border-radius: 16px;
+      padding: 20px;
+      transition: all 0.3s;
+    }
+
+    .about-feature:hover {
+      transform: scale(1.05);
+      border-color: var(--primary-light);
+      box-shadow: var(--shadow-md);
+    }
+
+    .feature-check {
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      background: rgba(13, 148, 136, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .about-feature strong {
+      color: var(--text-main);
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .about-feature span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+
+    /* ─── CONTACT ─── */
+    #contact {
+      background: var(--white);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 80px;
+      align-items: start;
+      margin-top: 60px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: var(--bg);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      border-radius: 20px;
+      padding: 30px;
+      transition: all 0.3s;
+    }
+
+    .contact-item:hover {
+      border-color: var(--primary-light);
+      transform: translateX(10px);
+      background: var(--white);
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-item-icon {
+      width: 60px;
+      height: 60px;
+      min-width: 60px;
+      background: rgba(13, 148, 136, 0.1);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .contact-item-icon svg {
+      width: 28px;
+      height: 28px;
+      color: var(--primary);
+    }
+
+    .contact-item h4 {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+
+    .contact-item p,
+    .contact-item a {
+      font-size: 16px;
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .btn-big-call {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--white);
+      padding: 22px;
+      border-radius: 20px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 15px 35px rgba(13, 148, 136, 0.3);
+      transition: all 0.3s;
+      margin-top: 32px;
+    }
+
+    .btn-big-call:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 45px rgba(13, 148, 136, 0.45);
+    }
+
+    .whatsapp-contact {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: #25D366;
+      color: white;
+      padding: 20px;
+      border-radius: 20px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 17px;
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+      transition: all 0.3s;
+      margin-top: 16px;
+    }
+
+    .whatsapp-contact:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(37, 211, 102, 0.45);
+    }
+
+    .contact-form-card {
+      background: var(--white);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      border-radius: var(--radius-lg);
+      padding: 50px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .contact-form-card h3 {
+      font-size: 28px;
+      font-weight: 900;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .contact-form-card>p {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+    }
+
+
+    /* ─── MAP ─── */
+    #map-section {
+      padding: 0;
+    }
+
+    #map-section iframe {
+      display: block;
+      width: 100%;
+      height: 420px;
+      border: none;
+      filter: grayscale(20%) brightness(0.9);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #060f1c;
+      padding: 100px 8% 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--white);
+    }
+
+    .footer-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 80px;
+      margin-bottom: 80px;
+    }
+
+    .footer-brand p {
+      font-size: 15px;
+      color: #94a3b8;
+      line-height: 1.8;
+      margin: 20px 0 30px;
+      max-width: 320px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 14px;
+    }
+
+    .social-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #94a3b8;
+      font-size: 18px;
+      transition: all 0.3s;
+    }
+
+    .social-btn:hover {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+      transform: translateY(-5px);
+    }
+
+    .footer-col h4 {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 30px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .footer-col ul li a {
+      text-decoration: none;
+      font-size: 15px;
+      color: #94a3b8;
+      transition: all 0.3s;
+    }
+
+    .footer-col ul li a:hover {
+      color: var(--primary-light);
+      padding-left: 8px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 40px;
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    .footer-bottom a {
+      color: var(--primary-light);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+
+    /* ─── WHATSAPP FLOAT ─── */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 28px;
+      right: 24px;
+      z-index: 998;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #25D366;
+      box-shadow: 0 6px 28px rgba(37, 211, 102, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      animation: bounce 2.5s infinite;
+      transition: transform 0.2s;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+    }
+
+    .whatsapp-float svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .whatsapp-float:hover {
+      animation: none;
+      transform: scale(1.1);
+    }
+
+    .wa-tooltip {
+      position: absolute;
+      right: 68px;
+      bottom: 50%;
+      transform: translateY(50%);
+      background: rgba(10, 22, 40, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      white-space: nowrap;
+      color: var(--white);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .whatsapp-float:hover .wa-tooltip {
+      opacity: 1;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .hero {
+        padding-top: 100px;
+        text-align: center;
+      }
+
+      .hero p,
+      .hero .hero-stats {
+        max-width: 100%;
+      }
+
+      .hero-ctas {
+        justify-content: center;
+      }
+
+      .hero-stats {
+        justify-content: center;
+      }
+
+      .about-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      nav {
+        padding: 14px 5%;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .btn-call {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .about-features {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 68px 5%;
+      }
+
+      .service-card {
+        padding: 40px 24px;
+      }
+
+      .fleet-grid {
+        gap: 20px;
+      }
+
+      .fleet-card .fleet-info {
+        padding: 20px;
+      }
+
+      #map-section iframe {
+        height: 300px;
+      }
+    }
+
+    /* ─── TOAST ─── */
+    .toast {
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(10, 22, 40, 0.95);
+      border: 1px solid var(--gold);
+      color: var(--white);
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-size: 14px;
+      z-index: 9999;
+      opacity: 0;
+      transition: opacity 0.3s, transform 0.3s;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ─── NAV ─── -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+          stroke-linejoin="round" style="width: 24px; height: 18px;">
+          <path
+            d="M14 16H9m10 0h3v-3.15a1 1 0 00-.84-.99L16 11l-2.29-2.29a1 1 0 00-.71-.21H6.1a1 1 0 00-.8.4L2 12.85V16h3m14 0a2 2 0 11-4 0m4 0a2 2 0 10-4 0m-10 0a2 2 0 11-4 0m4 0a2 2 0 10-4 0" />
+        </svg>
+      </div>
+      <div class="nav-logo-text">
+        <span>Anjane Tour</span>
+        <span>&amp; Travels</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#fleet">Our Fleet</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="tel:+918860490494" class="btn-call">📞 Call Now</a>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services" onclick="closeMobile()">Services</a>
+    <a href="#fleet" onclick="closeMobile()">Our Fleet</a>
+    <a href="#about" onclick="closeMobile()">About Us</a>
+    <a href="#contact" onclick="closeMobile()">Contact</a>
+    <a href="tel:+918860490494" style="color:var(--primary);font-weight:700;">📞 +91 88604 90494</a>
+  </div>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero" id="home">
+    <div class="hero-slider">
+      <div class="hero-slide"
+        style="background-image: url('https://www.yatrabyhelicopter.in/blog/wp-content/uploads/2024/05/Kedarnath-Temple.jpg');">
+      </div>
+      <div class="hero-slide"
+        style="background-image: url('https://www.tripstorz.com/_astro/houses-surrounded-by-green-trees-in-manali-during-daytime.DAktkgeM_90jep.jpg');">
+      </div>
+      <div class="hero-slide"
+        style="background-image: url('https://s3.india.com/wp-content/uploads/2025/08/7-Fascinating-Facts-About-Nainital-That-Will-Change-How-You-See-the-Lake-District-of-India.jpg');">
+      </div>
+      <div class="hero-slide"
+        style="background-image: url('https://himalayanoutback.com/wp-content/uploads/2022/04/Interesting-Facts-About-Rishikesh.jpg');">
+      </div>
+    </div>
+    <div class="flight-path-container">
+      <svg width="100%" height="100%" viewBox="0 0 1600 400">
+        <path class="flight-path" d="M-50,200 C100,100 400,0 800,200 S1200,400 1600,100" />
+        <g class="plane-icon">
+          <path fill="currentColor"
+            d="M21,16L3,16M21,16C21,16 21.5,13 19,11L16,8L14,3H10L12,8H6L4,6H2L4,11C2,11.5 3,16 3,16M21,16V18H3V16" />
+        </g>
+      </svg>
+    </div>
+    <div class="hero-inner">
+      <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+        <div class="hero-badge"><span class="hero-badge-dot"></span> Greater Noida's Premium Choice</div>
+        <h1>Explore India<br /><em>Like Never Before.</em></h1>
+        <p>Elevating your travel experience with premium fleet, curated packages, and 24/7 dedicated support. Your
+          adventure begins here.</p>
+        <div class="hero-ctas">
+          <a href="#services" class="btn-primary">✦ Start Planning</a>
+          <a href="tel:+918860490494" class="btn-outline">📞 Book a Ride</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-num">10k+</div>
+            <div class="stat-label">Trips Completed</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">4.9/5</div>
+            <div class="stat-label">Customer Rating</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">50+</div>
+            <div class="stat-label">Luxury Vehicles</div>
+          </div>
+        </div>
+      </div>
+      <div data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="300">
+        <div class="inquiry-card">
+          <h3>✦ Plan Your Trip</h3>
+          <p>Expert travel assistance, just a click away.</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" placeholder="Rahul Sharma" />
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" placeholder="+91 XXXXX XXXXX" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Choose Service</label>
+            <select>
+              <option>Premium Car Rental</option>
+              <option>Luxury Tour Package</option>
+              <option>Elite Hotel Booking</option>
+              <option>Custom Itinerary</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Travel Date</label>
+              <input type="date" />
+            </div>
+            <div class="form-group">
+              <label>Group Size</label>
+              <select>
+                <option>1–2 People</option>
+                <option>3–5 People</option>
+                <option>6+ People</option>
+                <option>Corporate Group</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn-submit" onclick="handleSubmit()">Get Free Quote →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── MARQUEE ─── -->
+  <div class="marquee-container">
+    <div class="marquee-content">
+      Website created by Piyush Raj <span class="marquee-dot"></span>
+      Contact: vrnpiyush.work@gmail.com <span class="marquee-dot"></span>
+      Premium Travel Experiences <span class="marquee-dot"></span>
+      Website created by Piyush Raj <span class="marquee-dot"></span>
+      Contact: vrnpiyush.work@gmail.com <span class="marquee-dot"></span>
+      Premium Travel Experiences
+    </div>
+  </div>
+
+  <!-- ─── SERVICES ─── -->
+  <section id="services">
+    <div class="section-inner">
+      <span class="section-label" data-aos="fade-up">Premium Services</span>
+      <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">Travel Excellence<br />Redefined for <em
+          style="background: linear-gradient(to right, #fff, var(--primary-light)); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">You</em>
+      </h2>
+      <p class="section-sub" data-aos="fade-up" data-aos-delay="200">From luxury chauffeur-driven cars to bespoke
+        international tours, we curate every journey with obsession for detail.</p>
+      <div class="services-grid">
+
+        <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M19 17H22L20 12L22 7H5C3.9 7 3 7.9 3 9V17H5M5 17C5 18.1 5.9 19 7 19C8.1 19 9 18.1 9 17M5 17H9M19 17C19 18.1 18.1 19 17 19C15.9 19 15 18.1 15 17M15 17H9"
+                stroke="#f5b930" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="7" cy="17" r="1.5" fill="#f5b930" />
+              <circle cx="17" cy="17" r="1.5" fill="#f5b930" />
+            </svg>
+          </div>
+          <h3>Car Rentals</h3>
+          <p>Comfortable, clean, and well-maintained vehicles for outstation trips, airport transfers, local city rides,
+            or corporate travel across Delhi NCR and beyond.</p>
+          <div class="service-tags">
+            <span class="tag">Outstation</span>
+            <span class="tag">Airport Pickup</span>
+            <span class="tag">Corporate</span>
+            <span class="tag">Local City</span>
+          </div>
+        </div>
+
+        <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M21 16L3 16M21 16C21 16 21.5 13 19 11L16 8L14 3H10L12 8H6L4 6H2L4 11C2 11.5 3 16 3 16M21 16V18H3V16"
+                stroke="#f5b930" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3>Tour Packages</h3>
+          <p>Curated domestic and international travel packages for every budget — from serene hill stations to
+            spiritual circuits, and vibrant coastal getaways.</p>
+          <div class="service-tags">
+            <span class="tag">Shimla & Manali</span>
+            <span class="tag">Goa</span>
+            <span class="tag">Char Dham</span>
+            <span class="tag">International</span>
+          </div>
+        </div>
+
+        <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 21H21M3 7H21M4 7V3H20V7M5 7V21M19 7V21M9 7V9M15 7V9M9 11H15M9 15H15M9 19H15" stroke="#f5b930"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3>Hotel Bookings</h3>
+          <p>We partner with top-rated hotels and resorts nationwide to offer you the best deals on accommodation — from
+            budget stays to 5-star luxury.</p>
+          <div class="service-tags">
+            <span class="tag">Budget</span>
+            <span class="tag">3★ Hotels</span>
+            <span class="tag">5★ Luxury</span>
+            <span class="tag">Resorts</span>
+          </div>
+        </div>
+
+        <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2Z"
+                stroke="#f5b930" stroke-width="1.8" />
+              <path
+                d="M2 12H22M12 2C10 5 8.5 8.3 8.5 12C8.5 15.7 10 19 12 22C14 19 15.5 15.7 15.5 12C15.5 8.3 14 5 12 2Z"
+                stroke="#f5b930" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3>Visa &amp; Flight Assistance</h3>
+          <p>Complete support for visa documentation, flight ticket bookings, and travel insurance — making
+            international travel stress-free for families and individuals.</p>
+          <div class="service-tags">
+            <span class="tag">Visa Help</span>
+            <span class="tag">Flight Tickets</span>
+            <span class="tag">Travel Insurance</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FLEET ─── -->
+  <section id="fleet">
+    <div class="section-inner">
+      <span class="section-label" data-aos="fade-up">Our Premium Fleet</span>
+      <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">Choose Your<br /><em
+          style="background: linear-gradient(to right, var(--primary), var(--secondary)); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Perfect
+          Ride</em></h2>
+      <p class="section-sub" data-aos="fade-up" data-aos-delay="200">A wide range of meticulously maintained vehicles to
+        suit every distance and destination.</p>
+
+      <div class="fleet-grid">
+
+        <!-- Innova Crysta -->
+        <div class="fleet-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="fleet-badge">Most Popular</div>
+          <div class="fleet-image">
+            <img
+              src="data:image/jpeg;base64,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"
+              alt="Innova Crysta">
+          </div>
+          <div class="fleet-info">
+            <div class="fleet-header">
+              <h3>Toyota Innova Crysta</h3>
+              <div class="fleet-price">starts ₹18/km</div>
+            </div>
+            <div class="fleet-specs">
+              <div class="fleet-spec">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                6+1 Seats
+              </div>
+              <div class="fleet-spec">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+                4 Bags
+              </div>
+              <div class="fleet-spec">
+                <span class="tag">Premium</span>
+              </div>
+            </div>
+            <a href="#contact" class="btn-book-fleet">Book Now</a>
+          </div>
+        </div>
+
+        <!-- Ertiga -->
+        <div class="fleet-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="fleet-image">
+            <img src="https://cdn.carhp.in/car/7e9dd652-e72d-4770-afdc-173b4635796e.jpg?format=webp&width=800&q=75"
+              alt="Maruti Ertiga">
+          </div>
+          <div class="fleet-info">
+            <div class="fleet-header">
+              <h3>Maruti Ertiga</h3>
+              <div class="fleet-price">starts ₹15/km</div>
+            </div>
+            <div class="fleet-specs">
+              <div class="fleet-spec">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                </svg>
+                6+1 Seats
+              </div>
+              <div class="fleet-spec">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                </svg>
+                3 Bags
+              </div>
+              <div class="fleet-spec">
+                <span class="tag">SUV</span>
+              </div>
+            </div>
+            <a href="#contact" class="btn-book-fleet">Book Now</a>
+          </div>
+        </div>
+
+        <!-- Dzire -->
+        <div class="fleet-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="fleet-image">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsnQRLSl8l1Q30qJlXK6KTUAW34Iw_MrTycA&s"
+              alt="Maruti Dzire">
+          </div>
+          <div class="fleet-info">
+            <div class="fleet-header">
+              <h3>Maruti Dzire</h3>
+              <div class="fleet-price">starts ₹11/km</div>
+            </div>
+            <div class="fleet-specs">
+              <div class="fleet-spec">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                </svg>
+                4+1 Seats
+              </div>
+              <div class="fleet-spec">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                </svg>
+                2 Bags
+              </div>
+              <div class="fleet-spec">
+                <span class="tag">Sedan</span>
+              </div>
+            </div>
+            <a href="#contact" class="btn-book-fleet">Book Now</a>
+          </div>
+        </div>
+
+        <!-- WagonR -->
+        <div class="fleet-card" data-aos="fade-up" data-aos-delay="400">
+          <div class="fleet-image">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/2018_Suzuki_Karimun_Wagon_R_GL_%28front%29.jpg/330px-2018_Suzuki_Karimun_Wagon_R_GL_%28front%29.jpg"
+              alt="Maruti WagonR">
+          </div>
+          <div class="fleet-info">
+            <div class="fleet-header">
+              <h3>Maruti WagonR</h3>
+              <div class="fleet-price">starts ₹9/km</div>
+            </div>
+            <div class="fleet-specs">
+              <div class="fleet-spec">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                </svg>
+                4+1 Seats
+              </div>
+              <div class="fleet-spec">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                </svg>
+                1 Bag
+              </div>
+              <div class="fleet-spec">
+                <span class="tag">Economy</span>
+              </div>
+            </div>
+            <a href="#contact" class="btn-book-fleet">Book Now</a>
+          </div>
+        </div>
+
+        <!-- Tempo Traveller -->
+        <div class="fleet-card" data-aos="fade-up" data-aos-delay="500">
+          <div class="fleet-badge">Group Travel</div>
+          <div class="fleet-image">
+            <img src="https://3.imimg.com/data3/QW/BM/MY-11094088/tempo-traveller.jpg" alt="Tempo Traveller">
+          </div>
+          <div class="fleet-info">
+            <div class="fleet-header">
+              <h3>Tempo Traveller</h3>
+              <div class="fleet-price">starts ₹24/km</div>
+            </div>
+            <div class="fleet-specs">
+              <div class="fleet-spec">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                </svg>
+                12-26 Seats
+              </div>
+              <div class="fleet-spec">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                </svg>
+                10+ Bags
+              </div>
+              <div class="fleet-spec">
+                <span class="tag">Touring</span>
+              </div>
+            </div>
+            <a href="#contact" class="btn-book-fleet">Book Now</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ABOUT ─── -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="about-inner">
+        <div data-aos="fade-right" data-aos-duration="800">
+          <div class="about-visual">
+            <div class="about-badge">
+              <div class="about-badge-icon">🏆</div>
+              <div class="about-badge-text">
+                <span>10+ Years</span>
+                <span>Serving Greater Noida</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-aos="fade-left" data-aos-duration="1000" data-aos-delay="150">
+          <span class="section-label">Beyond Travel</span>
+          <h2 class="section-title">Trusted Expertise,<br /><em
+              style="background: linear-gradient(to right, var(--primary), var(--secondary)); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Unmatched
+              Comfort</em></h2>
+          <p>Anjane Tour &amp; Travels isn't just a rental service; we are your partners in exploration. Based in
+            Greater Noida, we combine local insight with world-class standards.</p>
+          <p>With a legacy of over 10 years, we've perfected the art of seamless travel—ensuring every mile you cover is
+            backed by our promise of safety and luxury.</p>
+          <div class="about-features">
+            <div class="about-feature">
+              <div class="feature-check">✓</div>
+              <div><strong>Premium Fleet</strong><span>Luxury cars to large coaches.</span></div>
+            </div>
+            <div class="about-feature">
+              <div class="feature-check">✓</div>
+              <div><strong>Concierge Support</strong><span>24/7 dedicated travel desk.</span></div>
+            </div>
+            <div class="about-feature">
+              <div class="feature-check">✓</div>
+              <div><strong>Expert Guides</strong><span>Knowledgeable local professionals.</span></div>
+            </div>
+            <div class="about-feature">
+              <div class="feature-check">✓</div>
+              <div><strong>Seamless Booking</strong><span>Transparent, instant reservation.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACT ─── -->
+  <section id="contact">
+    <div class="section-inner">
+      <span class="section-label" data-aos="fade-up">Contact Us</span>
+      <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">Let’s Design Your<br /><em
+          style="background: linear-gradient(to right, var(--primary), var(--secondary)); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Dream
+          Vacation</em></h2>
+      <div class="contact-grid">
+        <div data-aos="fade-right">
+          <div class="contact-info-items">
+            <div class="contact-item">
+              <div class="contact-item-icon">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M6.62 10.79C8.06 13.62 10.38 15.93 13.21 17.38L15.41 15.18C15.68 14.91 16.08 14.82 16.43 14.94C17.55 15.31 18.76 15.51 20 15.51C20.55 15.51 21 15.96 21 16.51V20C21 20.55 20.55 21 20 21C10.61 21 3 13.39 3 4C3 3.45 3.45 3 4 3H7.5C8.05 3 8.5 3.45 8.5 4C8.5 5.25 8.7 6.45 9.07 7.57C9.18 7.92 9.1 8.31 8.82 8.59L6.62 10.79Z"
+                    fill="#f5b930" />
+                </svg>
+              </div>
+              <div>
+                <h4>Call Us Directly</h4>
+                <a href="tel:+918860490494">+91 88604 90494</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2ZM12 11.5C10.62 11.5 9.5 10.38 9.5 9C9.5 7.62 10.62 6.5 12 6.5C13.38 6.5 14.5 7.62 14.5 9C14.5 10.38 13.38 11.5 12 11.5Z"
+                    fill="#f5b930" />
+                </svg>
+              </div>
+              <div>
+                <h4>Our Address</h4>
+                <p>Shop No 13, Ground Floor, Near Bank,<br />Pocket A, Omicron III, Greater Noida,<br />Mathurapur,
+                  Uttar Pradesh – 201310</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20ZM12.5 7H11V13L16.25 16.15L17 14.92L12.5 12.25V7Z"
+                    fill="#f5b930" />
+                </svg>
+              </div>
+              <div>
+                <h4>Business Hours</h4>
+                <p>Monday – Saturday: 9:00 AM – 8:00 PM<br />Sunday: 10:00 AM – 5:00 PM</p>
+              </div>
+            </div>
+          </div>
+          <a href="tel:+918860490494" class="btn-big-call">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M6.62 10.79C8.06 13.62 10.38 15.93 13.21 17.38L15.41 15.18C15.68 14.91 16.08 14.82 16.43 14.94C17.55 15.31 18.76 15.51 20 15.51C20.55 15.51 21 15.96 21 16.51V20C21 20.55 20.55 21 20 21C10.61 21 3 13.39 3 4C3 3.45 3.45 3 4 3H7.5C8.05 3 8.5 3.45 8.5 4C8.5 5.25 8.7 6.45 9.07 7.57C9.18 7.92 9.1 8.31 8.82 8.59L6.62 10.79Z"
+                fill="currentColor" />
+            </svg>
+            Tap to Call: +91 88604 90494
+          </a>
+          <a href="https://wa.me/918860490494?text=Hi%2C%20I%20want%20to%20know%20more%20about%20your%20travel%20packages."
+            target="_blank" class="whatsapp-contact">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+            </svg>
+            Chat on WhatsApp
+          </a>
+        </div>
+        <div data-aos="fade-left" data-aos-delay="150">
+          <div class="contact-form-card">
+            <h3>Send us a Message</h3>
+            <p>We respond to all inquiries within 1–2 hours during business hours.</p>
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" placeholder="Your name" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Phone</label>
+                <input type="tel" placeholder="+91 XXXXX XXXXX" />
+              </div>
+              <div class="form-group">
+                <label>Email (Optional)</label>
+                <input type="email" placeholder="you@email.com" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Service</label>
+              <select>
+                <option>Car Rental</option>
+                <option>Tour Package</option>
+                <option>Hotel Booking</option>
+                <option>Visa/Flight</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Your Message</label>
+              <textarea
+                placeholder="Describe your travel requirement, preferred destination, dates, or any questions…"></textarea>
+            </div>
+            <button class="btn-submit" onclick="handleSubmit()">Send Message →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── MAP ─── -->
+  <div id="map-section">
+    <iframe
+      src="https://maps.google.com/maps?q=Shop+No+13+Ground+Floor+Pocket+A+Omicron+III+Greater+Noida+201310&output=embed&z=15"
+      width="100%" height="420" style="border:0;" allowfullscreen="" loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade" title="Anjane Tour & Travels – Greater Noida Location"></iframe>
+  </div>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo" style="display:inline-flex;margin-bottom:4px;">
+            <div class="nav-logo-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round" style="width: 20px; height: 15px;">
+                <path
+                  d="M14 16H9m10 0h3v-3.15a1 1 0 00-.84-.99L16 11l-2.29-2.29a1 1 0 00-.71-.21H6.1a1 1 0 00-.8.4L2 12.85V16h3m14 0a2 2 0 11-4 0m4 0a2 2 0 10-4 0m-10 0a2 2 0 11-4 0m4 0a2 2 0 10-4 0" />
+              </svg>
+            </div>
+            <div class="nav-logo-text">
+              <span>Anjane Tour</span>
+              <span>&amp; Travels</span>
+            </div>
+          </a>
+          <p>Your trusted travel partner in Greater Noida. Crafting seamless journeys for over a decade.</p>
+          <div class="footer-social">
+            <a class="social-btn" href="https://wa.me/918860490494" target="_blank" title="WhatsApp">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+              </svg>
+            </a>
+            <a class="social-btn" href="#" title="Facebook">f</a>
+            <a class="social-btn" href="#" title="Instagram">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+              </svg>
+            </a>
+            <a class="social-btn" href="tel:+918860490494" title="Phone">📞</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">Car Rentals</a></li>
+            <li><a href="#services">Tour Packages</a></li>
+            <li><a href="#services">Hotel Bookings</a></li>
+            <li><a href="#services">Visa Assistance</a></li>
+            <li><a href="#services">Flight Tickets</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Destinations</h4>
+          <ul>
+            <li><a href="#contact">Shimla & Manali</a></li>
+            <li><a href="#contact">Goa</a></li>
+            <li><a href="#contact">Rajasthan</a></li>
+            <li><a href="#contact">Char Dham</a></li>
+            <li><a href="#contact">International</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+918860490494">+91 88604 90494</a></li>
+            <li><a href="https://maps.app.goo.gl/WjgWNA9FJ6KqgBmRA" target="_blank">View on Google Maps</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Get in Touch</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Anjane Tour & Travels. All rights reserved. | Shop No 13, Pocket A, Omicron III, Greater Noida, UP
+          – 201310</span>
+        <span>Made with ♥ for travellers of Greater Noida</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── WHATSAPP FLOAT ─── -->
+  <a class="whatsapp-float"
+    href="https://wa.me/918860490494?text=Hi%2C%20I%27m%20interested%20in%20your%20travel%20packages.%20Please%20share%20more%20details."
+    target="_blank" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+    </svg>
+    <span class="wa-tooltip">Chat on WhatsApp</span>
+  </a>
+
+  <!-- ─── TOAST ─── -->
+  <div class="toast" id="toast">✅ Message sent! We'll contact you shortly.</div>
+
+  <!-- ─── AOS ─── -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ once: true, offset: 60, easing: 'ease-out-cubic' });
+
+    // Navbar scroll
+    window.addEventListener('scroll', () => {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Smooth Reveal on Scroll (Custom implementation to supplement AOS)
+    const revealElements = document.querySelectorAll('.service-card, .about-feature');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    // Hamburger
+    const ham = document.getElementById('hamburger');
+    const menu = document.getElementById('mobileMenu');
+    ham.addEventListener('click', () => {
+      ham.classList.toggle('open');
+      menu.classList.toggle('open');
+    });
+    function closeMobile() {
+      ham.classList.remove('open');
+      menu.classList.remove('open');
+    }
+
+    // Toast
+    function handleSubmit() {
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3500);
+    }
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const href = a.getAttribute('href');
+        if (href.length > 1) {
+          e.preventDefault();
+          document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
